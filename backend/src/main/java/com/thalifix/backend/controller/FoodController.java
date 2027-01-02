@@ -6,22 +6,21 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.thalifix.backend.entity.FoodItem;
-import com.thalifix.backend.repository.FoodItemRepository;
+import com.thalifix.backend.service.FoodService;
 
+// Controller layer: only request/response. Day 4 moved the repository
+// behind FoodService, so the flow is Controller -> Service -> Repository.
 @RestController
 public class FoodController {
 
-    private final FoodItemRepository foodItemRepository;
+    private final FoodService foodService;
 
-    // Constructor injection: the controller asks for the repository,
-    // Spring's container creates it and hands it over (Day 2's DI, in real use).
-    public FoodController(FoodItemRepository foodItemRepository) {
-        this.foodItemRepository = foodItemRepository;
+    public FoodController(FoodService foodService) {
+        this.foodService = foodService;
     }
 
-    // Day 3: same endpoint, now served from MySQL instead of a static list.
     @GetMapping("/api/foods")
     public List<FoodItem> foods() {
-        return foodItemRepository.findAll();
+        return foodService.getAllFoods();
     }
 }
